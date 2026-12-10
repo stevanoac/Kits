@@ -40,7 +40,7 @@ public class MenuManager {
     }
 
     public void openKitSelector(Player player) {
-        new KitSelectorMenu(player, this).updateMenu();
+        new KitSelectorMenu(player, this.plugin).updateMenu();
     }
 
     public FileConfiguration getMenusConfig() {

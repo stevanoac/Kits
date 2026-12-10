@@ -1,0 +1,78 @@
+# ========================================================
+#                Kits Configuration (config.yml)
+# ========================================================
+# Color codes use '&' (e.g. &a, &b, &l).
+# Common placeholders (availability depends on the message):
+#   {kit}         - Kit internal name
+#   {displayName} - Kit display name
+#   {player}      - Player / target player name
+#   {sender}      - Command sender name
+#   {count}       - Amount of kits or potion effects
+#   {item}        - Material name of an item
+#   {error}       - Error message
+#   {color}       - Availability color (&a or &c)
+#   {status}      - Availability status label
+# ========================================================
+
+messages:
+  # Optional prefix prepended to standard chat messages (leave empty for none)
+  prefix: ""
+
+  kit:
+    equipped: "&aYou have successfully equipped the &f{displayName} &akit!"
+    no-permission: "&cYou do not have permission to equip the &f{displayName} &ckit!"
+    not-found: "&cKit '&f{kit}&c' does not exist! Use &e/kit &cto open the kit menu."
+    not-found-edit: "&cKit '&f{kit}&c' does not exist! Use &e/kit edit &cto select from existing kits."
+    not-found-simple: "&cKit '&f{kit}&c' does not exist."
+    not-found-delete: "&cKit '&f{kit}&c' not found."
+    created: "&aSuccessfully created and saved kit &f{kit} &a(&f{displayName}&a)!"
+    deleted: "&aSuccessfully deleted kit &f{kit}&a."
+    given-target: "&aYou were given the &f{displayName} &akit by &f{sender}&a!"
+    given-sender: "&aSuccessfully gave &f{displayName} &akit to &f{player}&a."
+    player-offline: "&cTarget player is not online."
+    reloaded: "&aSuccessfully reloaded all kits, config.yml, and menus.yml configurations!"
+
+  list:
+    header: "&b&lAvailable Kits &7({count}):"
+    empty: " &cNo kits are currently loaded."
+    entry: " &7* {color}{kit} &7- &f{displayName} {status}"
+    status-available: "&a[Available]"
+    status-locked: "&c[Locked]"
+    footer: "&7Use &b/kit &7to open the GUI, or &b/kit <name> &7to equip."
+
+  help:
+    header: "&b&lKits Help & Commands:"
+    player-lines:
+      - " &b/kit &7- Open kit selector GUI"
+      - " &b/kit <name> &7- Equip a kit directly"
+      - " &b/kit list &7- List all available kits"
+    admin-lines:
+      - " &e/kit edit [kit] &7- Open the interactive kit editor GUI"
+      - " &e/kit create <name> &7- Create a kit from current inventory"
+      - " &e/kit delete <name> &7- Delete an existing kit"
+      - " &e/kit give <player> <kit> &7- Give a kit to a player"
+      - " &e/kit reload &7- Reload all kits, config.yml, and menus.yml"
+
+  editor:
+    icon-set-cursor: "&aKit icon set to cursor item: &f{item}"
+    icon-set-hand: "&aKit icon set to hand item: &f{item}"
+    icon-need-item: "&cHold an item in hand or on cursor to set the kit icon!"
+    effects-cleared: "&cCleared all potion effects for kit &f{kit}&c."
+    effects-copied: "&aCopied {count} active potion effect(s) to kit &f{kit}&a!"
+    imported-all: "&aImported entire inventory loadout into kit &f{kit}&a!"
+    test-equipped: "&aEquipped kit &f{kit} &afor testing!"
+    saved: "&aSuccessfully saved kit &f{kit} &ato file!"
+    save-failed: "&cFailed to save kit: &f{error}"
+    contents-imported: "&aImported current inventory items into slots 0-35!"
+    contents-cleared: "&cCleared all 36 items!"
+    contents-saved: "&aSaved kit contents!"
+    armor-imported: "&aImported currently equipped armor into kit!"
+    armor-cleared: "&cCleared kit armor!"
+    armor-saved: "&aSaved kit armor!"
+
+# Titles for admin kit editor menus (max 32 characters in 1.8.8)
+editor-menus:
+  kit-list-title: "&8Select a Kit to Edit"
+  kit-editor-title: "&8Kit Editor: &b{kit}"
+  kit-armor-title: "&8Edit Armor: &b{kit}"
+  kit-contents-title: "&8Edit Contents: &b{kit}"

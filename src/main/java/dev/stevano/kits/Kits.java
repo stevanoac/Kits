@@ -1,23 +1,31 @@
 package dev.stevano.kits;
 
+import dev.stevano.kits.command.KitArgumentAdapter;
 import dev.stevano.kits.command.KitCommand;
+import dev.stevano.kits.kit.Kit;
 import dev.stevano.kits.kit.KitManager;
 import dev.stevano.kits.menu.MenuManager;
+import dev.stevano.kits.menu.editor.KitEditorListener;
+import dev.stevano.kits.util.Messages;
 import dev.stevanoac.commando.Commando;
+import dev.stevanoac.commando.adapter.ArgumentAdapter;
 import io.github.nosequel.menu.MenuHandler;
 import lombok.Getter;
+import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 @Getter
 public final class Kits extends JavaPlugin {
-    private static Kits instance;
     private Commando commando;
+    private Messages messages;
     private KitManager kitManager;
     private MenuManager menuManager;
 
     @Override
     public void onEnable() {
-        instance = this;
+        saveDefaultConfig();
         new MenuHandler(this);
         this.commando = new Commando(this);
         load();
@@ -28,7 +36,6 @@ public final class Kits extends JavaPlugin {
         if (this.kitManager != null) {
             this.kitManager.save();
         }
-        instance = null;
     }
 
     private void load() {
@@ -38,32 +45,46 @@ public final class Kits extends JavaPlugin {
     }
 
     private void registerListeners() {
-        getServer().getPluginManager().registerEvents(new dev.stevano.kits.menu.editor.KitEditorListener(), this);
+        getServer().getPluginManager().registerEvents(new KitEditorListener(this), this);
     }
 
     private void registerManagers() {
+        this.messages = new Messages(this);
         this.kitManager = new KitManager(this);
         this.kitManager.load();
         this.menuManager = new MenuManager(this);
     }
 
     private void registerCommands() {
+        KitArgumentAdapter kitAdapter = new KitArgumentAdapter(this);
+        this.commando.registerAdapter(Kit.class, kitAdapter);
+        this.commando.registerAdapter(String[].class, new ArgumentAdapter<String[]>() {
+            @Override
+            public String[] parse(CommandSender sender, String arg) {
+                return new String[]{arg};
+            }
+
+            @Override
+            public List<String> suggest(CommandSender sender, String current) {
+                return kitAdapter.suggest(sender, current);
+            }
+        });
         this.commando.register(new KitCommand(this));
     }
 
-    public static Kits getInstance() {
-        return instance;
+    public Commando getCommando() {
+        return this.commando;
     }
 
-    public Commando getCommando() {
-        return commando;
+    public Messages getMessages() {
+        return this.messages;
     }
 
     public KitManager getKitManager() {
-        return kitManager;
+        return this.kitManager;
     }
 
     public MenuManager getMenuManager() {
-        return menuManager;
+        return this.menuManager;
     }
 }

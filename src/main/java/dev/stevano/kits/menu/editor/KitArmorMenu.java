@@ -2,7 +2,6 @@ package dev.stevano.kits.menu.editor;
 
 import dev.stevano.kits.Kits;
 import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.util.CC;
 import dev.stevano.kits.util.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -23,9 +22,16 @@ public class KitArmorMenu {
     public static final int SLOT_CLEAR = 22;
     public static final int SLOT_SAVE = 26;
 
-    public static void open(Player player, Kit kit) {
+    public static void open(Player player, Kit kit, Kits plugin) {
+        String title = plugin.getMessages().getEditorTitle(
+                "editor-menus.kit-armor-title",
+                "&8Edit Armor: &b{kit}",
+                "{kit}", kit.getName(),
+                "{displayName}", kit.getDisplayName(),
+                "{player}", player.getName());
+
         KitArmorHolder holder = new KitArmorHolder(kit);
-        Inventory inv = Bukkit.createInventory(holder, SIZE, CC.translate("&8Edit Armor: &b" + kit.getName()));
+        Inventory inv = Bukkit.createInventory(holder, SIZE, title);
         holder.setInventory(inv);
 
         ItemStack borderPane = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 15)
@@ -87,7 +93,7 @@ public class KitArmorMenu {
                 .build();
     }
 
-    public static void saveArmor(Inventory inv, Kit kit) {
+    public static void saveArmor(Inventory inv, Kit kit, Kits plugin) {
         ItemStack[] armor = new ItemStack[4];
 
         ItemStack boots = inv.getItem(SLOT_BOOTS);
@@ -102,7 +108,7 @@ public class KitArmorMenu {
 
         kit.setArmor(armor);
         try {
-            Kits.getInstance().getKitManager().saveKit(kit);
+            plugin.getKitManager().saveKit(kit);
         } catch (Exception e) {
             e.printStackTrace();
         }

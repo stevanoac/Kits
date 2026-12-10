@@ -2,9 +2,8 @@ package dev.stevano.kits.menu.editor;
 
 import dev.stevano.kits.Kits;
 import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.kit.KitManager;
 import dev.stevano.kits.menu.KitSelectorMenu;
-import dev.stevano.kits.util.CC;
+import dev.stevano.kits.util.Messages;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -15,11 +14,16 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
 
 import java.util.HashSet;
 
 public class KitEditorListener implements Listener {
+
+    private final Kits plugin;
+
+    public KitEditorListener(Kits plugin) {
+        this.plugin = plugin;
+    }
 
     private void playSound(Player player, String soundName) {
         try {
@@ -34,6 +38,8 @@ public class KitEditorListener implements Listener {
         Inventory topInv = event.getView().getTopInventory();
         if (topInv == null) return;
 
+        Messages messages = this.plugin.getMessages();
+
         if (topInv.getHolder() instanceof KitEditorHolder) {
             KitEditorHolder holder = (KitEditorHolder) topInv.getHolder();
             Kit kit = holder.getKit();
@@ -44,7 +50,7 @@ public class KitEditorListener implements Listener {
 
                 if (slot == KitEditorMenu.SLOT_ARMOR) {
                     playSound(player, "CLICK");
-                    KitArmorMenu.open(player, kit);
+                    KitArmorMenu.open(player, kit, this.plugin);
                 } else if (slot == KitEditorMenu.SLOT_INFO_ICON) {
                     ItemStack inHand = player.getItemInHand();
                     ItemStack onCursor = event.getCursor();
@@ -53,30 +59,58 @@ public class KitEditorListener implements Listener {
                         kit.setIcon(onCursor.clone());
                         playSound(player, "ORB_PICKUP");
                         KitEditorMenu.render(topInv, kit);
-                        CC.message(player, "&aKit icon set to cursor item: &f" + onCursor.getType().name());
+                        messages.send(player,
+                                "messages.editor.icon-set-cursor",
+                                "&aKit icon set to cursor item: &f{item}",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName(),
+                                "{item}", onCursor.getType().name());
                     } else if (inHand != null && inHand.getType() != Material.AIR) {
                         kit.setIcon(inHand.clone());
                         playSound(player, "ORB_PICKUP");
                         KitEditorMenu.render(topInv, kit);
-                        CC.message(player, "&aKit icon set to hand item: &f" + inHand.getType().name());
+                        messages.send(player,
+                                "messages.editor.icon-set-hand",
+                                "&aKit icon set to hand item: &f{item}",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName(),
+                                "{item}", inHand.getType().name());
                     } else {
                         playSound(player, "VILLAGER_NO");
-                        CC.message(player, "&cHold an item in hand or on cursor to set the kit icon!");
+                        messages.send(player,
+                                "messages.editor.icon-need-item",
+                                "&cHold an item in hand or on cursor to set the kit icon!",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName());
                     }
                 } else if (slot == KitEditorMenu.SLOT_CONTENTS) {
                     playSound(player, "CHEST_OPEN");
-                    KitContentsMenu.open(player, kit);
+                    KitContentsMenu.open(player, kit, this.plugin);
                 } else if (slot == KitEditorMenu.SLOT_EFFECTS) {
                     if (event.isRightClick()) {
                         kit.setPotionEffects(new HashSet<>());
                         playSound(player, "SPLASH");
                         KitEditorMenu.render(topInv, kit);
-                        CC.message(player, "&cCleared all potion effects for kit &f" + kit.getName() + "&c.");
+                        messages.send(player,
+                                "messages.editor.effects-cleared",
+                                "&cCleared all potion effects for kit &f{kit}&c.",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName());
                     } else {
                         kit.setPotionEffects(new HashSet<>(player.getActivePotionEffects()));
                         playSound(player, "DRINK");
                         KitEditorMenu.render(topInv, kit);
-                        CC.message(player, "&aCopied " + kit.getPotionEffects().size() + " active potion effect(s) to kit &f" + kit.getName() + "&a!");
+                        messages.send(player,
+                                "messages.editor.effects-copied",
+                                "&aCopied {count} active potion effect(s) to kit &f{kit}&a!",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName(),
+                                "{count}", String.valueOf(kit.getPotionEffects().size()));
                     }
                 } else if (slot == KitEditorMenu.SLOT_IMPORT_ALL) {
                     kit.setArmor(player.getInventory().getArmorContents().clone());
@@ -84,26 +118,47 @@ public class KitEditorListener implements Listener {
                     kit.setPotionEffects(new HashSet<>(player.getActivePotionEffects()));
                     playSound(player, "LEVEL_UP");
                     KitEditorMenu.render(topInv, kit);
-                    CC.message(player, "&aImported entire inventory loadout into kit &f" + kit.getName() + "&a!");
+                    messages.send(player,
+                            "messages.editor.imported-all",
+                            "&aImported entire inventory loadout into kit &f{kit}&a!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (slot == KitEditorMenu.SLOT_TEST) {
                     kit.apply(player);
                     playSound(player, "LEVEL_UP");
-                    CC.message(player, "&aEquipped kit &f" + kit.getName() + " &afor testing!");
+                    messages.send(player,
+                            "messages.editor.test-equipped",
+                            "&aEquipped kit &f{kit} &afor testing!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (slot == KitEditorMenu.SLOT_CLOSE) {
                     playSound(player, "CHEST_CLOSE");
                     player.closeInventory();
                 } else if (slot == KitEditorMenu.SLOT_SAVE) {
                     try {
-                        Kits.getInstance().getKitManager().saveKit(kit);
+                        this.plugin.getKitManager().saveKit(kit);
                         playSound(player, "LEVEL_UP");
-                        CC.message(player, "&aSuccessfully saved kit &f" + kit.getName() + " &ato file!");
+                        messages.send(player,
+                                "messages.editor.saved",
+                                "&aSuccessfully saved kit &f{kit} &ato file!",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName());
                     } catch (Exception e) {
                         playSound(player, "VILLAGER_NO");
-                        CC.message(player, "&cFailed to save kit: &f" + e.getMessage());
+                        messages.send(player,
+                                "messages.editor.save-failed",
+                                "&cFailed to save kit: &f{error}",
+                                "{kit}", kit.getName(),
+                                "{displayName}", kit.getDisplayName(),
+                                "{player}", player.getName(),
+                                "{error}", e.getMessage());
                     }
                 } else if (slot == KitEditorMenu.SLOT_PREVIEW) {
                     playSound(player, "CLICK");
-                    new KitSelectorMenu(player).updateMenu();
+                    new KitSelectorMenu(player, this.plugin).updateMenu();
                 }
             }
             return;
@@ -123,26 +178,41 @@ public class KitEditorListener implements Listener {
 
                 if (rawSlot == KitContentsMenu.SLOT_BACK) {
                     playSound(player, "CLICK");
-                    KitContentsMenu.saveContents(topInv, kit);
-                    KitEditorMenu.open(player, kit);
+                    KitContentsMenu.saveContents(topInv, kit, this.plugin);
+                    KitEditorMenu.open(player, kit, this.plugin);
                 } else if (rawSlot == KitContentsMenu.SLOT_IMPORT) {
                     ItemStack[] playerItems = player.getInventory().getContents();
                     for (int i = 0; i < 36; i++) {
                         topInv.setItem(i, i < playerItems.length && playerItems[i] != null ? playerItems[i].clone() : null);
                     }
                     playSound(player, "ORB_PICKUP");
-                    CC.message(player, "&aImported current inventory items into slots 0-35!");
+                    messages.send(player,
+                            "messages.editor.contents-imported",
+                            "&aImported current inventory items into slots 0-35!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (rawSlot == KitContentsMenu.SLOT_CLEAR) {
                     for (int i = 0; i < 36; i++) {
                         topInv.setItem(i, null);
                     }
                     playSound(player, "ITEM_BREAK");
-                    CC.message(player, "&cCleared all 36 items!");
+                    messages.send(player,
+                            "messages.editor.contents-cleared",
+                            "&cCleared all 36 items!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (rawSlot == KitContentsMenu.SLOT_SAVE) {
-                    KitContentsMenu.saveContents(topInv, kit);
+                    KitContentsMenu.saveContents(topInv, kit, this.plugin);
                     playSound(player, "LEVEL_UP");
-                    CC.message(player, "&aSaved kit contents!");
-                    KitEditorMenu.open(player, kit);
+                    messages.send(player,
+                            "messages.editor.contents-saved",
+                            "&aSaved kit contents!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
+                    KitEditorMenu.open(player, kit, this.plugin);
                 }
             }
             return;
@@ -171,8 +241,8 @@ public class KitEditorListener implements Listener {
                     }
                 } else if (rawSlot == KitArmorMenu.SLOT_BACK) {
                     playSound(player, "CLICK");
-                    KitArmorMenu.saveArmor(topInv, kit);
-                    KitEditorMenu.open(player, kit);
+                    KitArmorMenu.saveArmor(topInv, kit, this.plugin);
+                    KitEditorMenu.open(player, kit, this.plugin);
                 } else if (rawSlot == KitArmorMenu.SLOT_IMPORT) {
                     ItemStack[] playerArmor = player.getInventory().getArmorContents();
                     topInv.setItem(KitArmorMenu.SLOT_BOOTS, playerArmor != null && playerArmor.length > 0 ? playerArmor[0] : null);
@@ -180,19 +250,34 @@ public class KitEditorListener implements Listener {
                     topInv.setItem(KitArmorMenu.SLOT_CHESTPLATE, playerArmor != null && playerArmor.length > 2 ? playerArmor[2] : null);
                     topInv.setItem(KitArmorMenu.SLOT_HELMET, playerArmor != null && playerArmor.length > 3 ? playerArmor[3] : null);
                     playSound(player, "ORB_PICKUP");
-                    CC.message(player, "&aImported currently equipped armor into kit!");
+                    messages.send(player,
+                            "messages.editor.armor-imported",
+                            "&aImported currently equipped armor into kit!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (rawSlot == KitArmorMenu.SLOT_CLEAR) {
                     topInv.setItem(KitArmorMenu.SLOT_BOOTS, null);
                     topInv.setItem(KitArmorMenu.SLOT_LEGGINGS, null);
                     topInv.setItem(KitArmorMenu.SLOT_CHESTPLATE, null);
                     topInv.setItem(KitArmorMenu.SLOT_HELMET, null);
                     playSound(player, "ITEM_BREAK");
-                    CC.message(player, "&cCleared kit armor!");
+                    messages.send(player,
+                            "messages.editor.armor-cleared",
+                            "&cCleared kit armor!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
                 } else if (rawSlot == KitArmorMenu.SLOT_SAVE) {
-                    KitArmorMenu.saveArmor(topInv, kit);
+                    KitArmorMenu.saveArmor(topInv, kit, this.plugin);
                     playSound(player, "LEVEL_UP");
-                    CC.message(player, "&aSaved kit armor!");
-                    KitEditorMenu.open(player, kit);
+                    messages.send(player,
+                            "messages.editor.armor-saved",
+                            "&aSaved kit armor!",
+                            "{kit}", kit.getName(),
+                            "{displayName}", kit.getDisplayName(),
+                            "{player}", player.getName());
+                    KitEditorMenu.open(player, kit, this.plugin);
                 }
             }
             return;
@@ -214,7 +299,7 @@ public class KitEditorListener implements Listener {
                 Kit kit = holder.getKitAt(rawSlot);
                 if (kit != null) {
                     playSound(player, "CLICK");
-                    KitEditorMenu.open(player, kit);
+                    KitEditorMenu.open(player, kit, this.plugin);
                 }
             }
         }
@@ -256,10 +341,10 @@ public class KitEditorListener implements Listener {
 
         if (inv.getHolder() instanceof KitContentsHolder) {
             KitContentsHolder holder = (KitContentsHolder) inv.getHolder();
-            KitContentsMenu.saveContents(inv, holder.getKit());
+            KitContentsMenu.saveContents(inv, holder.getKit(), this.plugin);
         } else if (inv.getHolder() instanceof KitArmorHolder) {
             KitArmorHolder holder = (KitArmorHolder) inv.getHolder();
-            KitArmorMenu.saveArmor(inv, holder.getKit());
+            KitArmorMenu.saveArmor(inv, holder.getKit(), this.plugin);
         }
     }
 }

@@ -19,12 +19,17 @@ public class KitListEditorMenu {
 
     public static final int SIZE = 36;
 
-    public static void open(Player player) {
-        KitManager manager = Kits.getInstance().getKitManager();
+    public static void open(Player player, Kits plugin) {
+        KitManager manager = plugin.getKitManager();
         Collection<Kit> kits = manager.getKits();
 
+        String title = plugin.getMessages().getEditorTitle(
+                "editor-menus.kit-list-title",
+                "&8Select a Kit to Edit",
+                "{player}", player.getName());
+
         KitListEditorHolder holder = new KitListEditorHolder();
-        Inventory inv = Bukkit.createInventory(holder, SIZE, CC.translate("&8Select a Kit to Edit"));
+        Inventory inv = Bukkit.createInventory(holder, SIZE, title);
         holder.setInventory(inv);
 
         ItemStack borderPane = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 15)

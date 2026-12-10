@@ -18,18 +18,16 @@ import java.util.*;
 
 public class KitSelectorMenu extends Menu {
 
+    private final Kits plugin;
     private final MenuManager menuManager;
 
-    public KitSelectorMenu(Player player, MenuManager menuManager) {
+    public KitSelectorMenu(Player player, Kits plugin) {
         super(player,
-                CC.translate(menuManager.getMenusConfig().getString("kit-selector.title", "&8Kit Selector")),
-                getValidSize(menuManager.getMenusConfig().getInt("kit-selector.size", 36)),
+                CC.translate(plugin.getMenuManager().getMenusConfig().getString("kit-selector.title", "&8Kit Selector")),
+                getValidSize(plugin.getMenuManager().getMenusConfig().getInt("kit-selector.size", 36)),
                 null);
-        this.menuManager = menuManager;
-    }
-
-    public KitSelectorMenu(Player player) {
-        this(player, Kits.getInstance().getMenuManager());
+        this.plugin = plugin;
+        this.menuManager = plugin.getMenuManager();
     }
 
     private static int getValidSize(int rawSize) {
@@ -82,7 +80,7 @@ public class KitSelectorMenu extends Menu {
         }
 
         Player player = getPlayer();
-        KitManager kitManager = Kits.getInstance().getKitManager();
+        KitManager kitManager = this.plugin.getKitManager();
 
         boolean borderEnabled = config.getBoolean("kit-selector.border.enabled", true);
         if (borderEnabled && size >= 27) {
@@ -217,7 +215,12 @@ public class KitSelectorMenu extends Menu {
                 try {
                     clicker.playSound(clicker.getLocation(), Sound.valueOf("VILLAGER_NO"), 1.0F, 1.0F);
                 } catch (Exception ignored) {}
-                CC.message(clicker, "&cYou do not have permission to equip the &f" + CC.translate(kit.getDisplayName()) + " &ckit!");
+                this.plugin.getMessages().send(clicker,
+                        "messages.kit.no-permission",
+                        "&cYou do not have permission to equip the &f{displayName} &ckit!",
+                        "{kit}", kit.getName(),
+                        "{displayName}", kit.getDisplayName(),
+                        "{player}", clicker.getName());
                 return;
             }
 
@@ -228,7 +231,12 @@ public class KitSelectorMenu extends Menu {
                 clicker.playSound(clicker.getLocation(), Sound.valueOf("LEVEL_UP"), 1.0F, 1.0F);
             } catch (Exception ignored) {}
 
-            CC.message(clicker, "&aYou have successfully equipped the &f" + CC.translate(kit.getDisplayName()) + " &akit!");
+            this.plugin.getMessages().send(clicker,
+                    "messages.kit.equipped",
+                    "&aYou have successfully equipped the &f{displayName} &akit!",
+                    "{kit}", kit.getName(),
+                    "{displayName}", kit.getDisplayName(),
+                    "{player}", clicker.getName());
         });
 
         return button;

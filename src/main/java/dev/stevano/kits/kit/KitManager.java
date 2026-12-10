@@ -22,10 +22,6 @@ public class KitManager {
     private final File kitsDirectory;
     private final Map<String, Kit> kits = new LinkedHashMap<>();
 
-    public KitManager() {
-        this(Kits.getInstance());
-    }
-
     public KitManager(Kits plugin) {
         this.plugin = plugin;
         this.kitsDirectory = plugin != null ? new File(plugin.getDataFolder(), "kits") : new File("kits");

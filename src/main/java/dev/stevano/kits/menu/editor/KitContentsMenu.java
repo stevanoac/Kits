@@ -2,7 +2,6 @@ package dev.stevano.kits.menu.editor;
 
 import dev.stevano.kits.Kits;
 import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.util.CC;
 import dev.stevano.kits.util.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -20,9 +19,16 @@ public class KitContentsMenu {
     public static final int SLOT_CLEAR = 50;
     public static final int SLOT_SAVE = 53;
 
-    public static void open(Player player, Kit kit) {
+    public static void open(Player player, Kit kit, Kits plugin) {
+        String title = plugin.getMessages().getEditorTitle(
+                "editor-menus.kit-contents-title",
+                "&8Edit Contents: &b{kit}",
+                "{kit}", kit.getName(),
+                "{displayName}", kit.getDisplayName(),
+                "{player}", player.getName());
+
         KitContentsHolder holder = new KitContentsHolder(kit);
-        Inventory inv = Bukkit.createInventory(holder, SIZE, CC.translate("&8Edit Contents: &b" + kit.getName()));
+        Inventory inv = Bukkit.createInventory(holder, SIZE, title);
         holder.setInventory(inv);
 
         ItemStack[] contents = kit.getContents();
@@ -70,7 +76,7 @@ public class KitContentsMenu {
         player.openInventory(inv);
     }
 
-    public static void saveContents(Inventory inv, Kit kit) {
+    public static void saveContents(Inventory inv, Kit kit, Kits plugin) {
         ItemStack[] contents = new ItemStack[36];
         for (int i = 0; i < 36; i++) {
             ItemStack item = inv.getItem(i);
@@ -82,7 +88,7 @@ public class KitContentsMenu {
         }
         kit.setContents(contents);
         try {
-            Kits.getInstance().getKitManager().saveKit(kit);
+            plugin.getKitManager().saveKit(kit);
         } catch (Exception e) {
             e.printStackTrace();
         }

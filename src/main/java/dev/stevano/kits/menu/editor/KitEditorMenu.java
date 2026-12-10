@@ -2,20 +2,16 @@ package dev.stevano.kits.menu.editor;
 
 import dev.stevano.kits.Kits;
 import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.kit.KitManager;
-import dev.stevano.kits.menu.KitSelectorMenu;
 import dev.stevano.kits.util.CC;
 import dev.stevano.kits.util.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 
 public class KitEditorMenu {
@@ -34,9 +30,16 @@ public class KitEditorMenu {
     public static final int SLOT_SAVE = 40;
     public static final int SLOT_PREVIEW = 42;
 
-    public static void open(Player player, Kit kit) {
+    public static void open(Player player, Kit kit, Kits plugin) {
+        String title = plugin.getMessages().getEditorTitle(
+                "editor-menus.kit-editor-title",
+                "&8Kit Editor: &b{kit}",
+                "{kit}", kit.getName(),
+                "{displayName}", kit.getDisplayName(),
+                "{player}", player.getName());
+
         KitEditorHolder holder = new KitEditorHolder(kit);
-        Inventory inv = Bukkit.createInventory(holder, SIZE, CC.translate("&8Kit Editor: &b" + kit.getName()));
+        Inventory inv = Bukkit.createInventory(holder, SIZE, title);
         holder.setInventory(inv);
 
         render(inv, kit);
