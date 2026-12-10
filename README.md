@@ -78,7 +78,7 @@ Hold an item and use the **Kit Info & Icon** control in the editor to change the
 
 Requires a **Spigot or Paper 1.8.8 server** running a compatible Java runtime (Java 8 baseline).
 
-1. Download the plugin JAR from [GitHub Releases](https://github.com/stevanoac/Kits/releases), if available, or [build it from source](#building-from-source).
+1. Download the plugin JAR from [GitHub Releases](https://github.com/stevanoac/Kits/releases), or [build it from source](#building-from-source).
 2. Place the JAR in your server's `plugins/` directory.
 3. Start the server to generate the configuration files.
 4. Run `/kit` to open the selector. Use `/kit edit` to open the editor as an administrator.
