@@ -1,6 +1,6 @@
-package dev.stevano.kits.menu.editor;
+package dev.stevanoac.kits.menu.editor;
 
-import dev.stevano.kits.kit.Kit;
+import dev.stevanoac.kits.kit.Kit;
 import lombok.Getter;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;

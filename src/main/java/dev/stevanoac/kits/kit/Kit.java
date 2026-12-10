@@ -1,4 +1,4 @@
-package dev.stevano.kits.kit;
+package dev.stevanoac.kits.kit;
 
 import lombok.Getter;
 import lombok.Setter;

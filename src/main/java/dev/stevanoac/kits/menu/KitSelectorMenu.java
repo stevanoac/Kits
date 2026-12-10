@@ -1,10 +1,10 @@
-package dev.stevano.kits.menu;
+package dev.stevanoac.kits.menu;
 
-import dev.stevano.kits.Kits;
-import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.kit.KitManager;
-import dev.stevano.kits.util.CC;
-import dev.stevano.kits.util.ItemBuilder;
+import dev.stevanoac.kits.Kits;
+import dev.stevanoac.kits.kit.Kit;
+import dev.stevanoac.kits.kit.KitManager;
+import dev.stevanoac.kits.util.CC;
+import dev.stevanoac.kits.util.ItemBuilder;
 import io.github.nosequel.menu.Menu;
 import io.github.nosequel.menu.buttons.Button;
 import org.bukkit.Material;

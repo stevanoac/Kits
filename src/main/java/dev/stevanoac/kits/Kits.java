@@ -1,12 +1,12 @@
-package dev.stevano.kits;
+package dev.stevanoac.kits;
 
-import dev.stevano.kits.command.KitArgumentAdapter;
-import dev.stevano.kits.command.KitCommand;
-import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.kit.KitManager;
-import dev.stevano.kits.menu.MenuManager;
-import dev.stevano.kits.menu.editor.KitEditorListener;
-import dev.stevano.kits.util.Messages;
+import dev.stevanoac.kits.command.KitArgumentAdapter;
+import dev.stevanoac.kits.command.KitCommand;
+import dev.stevanoac.kits.kit.Kit;
+import dev.stevanoac.kits.kit.KitManager;
+import dev.stevanoac.kits.menu.MenuManager;
+import dev.stevanoac.kits.menu.editor.KitEditorListener;
+import dev.stevanoac.kits.util.Messages;
 import dev.stevanoac.commando.Commando;
 import dev.stevanoac.commando.adapter.ArgumentAdapter;
 import io.github.nosequel.menu.MenuHandler;

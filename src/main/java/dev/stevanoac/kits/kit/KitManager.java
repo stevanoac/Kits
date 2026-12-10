@@ -1,8 +1,8 @@
-package dev.stevano.kits.kit;
+package dev.stevanoac.kits.kit;
 
-import dev.stevano.kits.Kits;
-import dev.stevano.kits.util.CC;
-import dev.stevano.kits.util.ItemBuilder;
+import dev.stevanoac.kits.Kits;
+import dev.stevanoac.kits.util.CC;
+import dev.stevanoac.kits.util.ItemBuilder;
 import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;

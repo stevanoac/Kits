@@ -1,9 +1,9 @@
-package dev.stevano.kits.menu.editor;
+package dev.stevanoac.kits.menu.editor;
 
-import dev.stevano.kits.Kits;
-import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.util.CC;
-import dev.stevano.kits.util.ItemBuilder;
+import dev.stevanoac.kits.Kits;
+import dev.stevanoac.kits.kit.Kit;
+import dev.stevanoac.kits.util.CC;
+import dev.stevanoac.kits.util.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

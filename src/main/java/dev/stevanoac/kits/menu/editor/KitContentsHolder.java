@@ -1,17 +1,15 @@
-package dev.stevano.kits.menu.editor;
+package dev.stevanoac.kits.menu.editor;
 
-import dev.stevano.kits.kit.Kit;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import dev.stevanoac.kits.kit.Kit;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 
-public class KitArmorHolder implements InventoryHolder {
+public class KitContentsHolder implements InventoryHolder {
 
     private final Kit kit;
     private Inventory inventory;
 
-    public KitArmorHolder(Kit kit) {
+    public KitContentsHolder(Kit kit) {
         this.kit = kit;
     }
 

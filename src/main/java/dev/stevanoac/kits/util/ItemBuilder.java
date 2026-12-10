@@ -1,4 +1,4 @@
-package dev.stevano.kits.util;
+package dev.stevanoac.kits.util;
 
 import org.bukkit.Color;
 import org.bukkit.Material;

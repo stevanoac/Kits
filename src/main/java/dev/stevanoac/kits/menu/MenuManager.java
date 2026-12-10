@@ -1,7 +1,7 @@
-package dev.stevano.kits.menu;
+package dev.stevanoac.kits.menu;
 
-import dev.stevano.kits.Kits;
-import dev.stevano.kits.util.CC;
+import dev.stevanoac.kits.Kits;
+import dev.stevanoac.kits.util.CC;
 import lombok.Getter;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;

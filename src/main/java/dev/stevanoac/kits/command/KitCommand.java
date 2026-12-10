@@ -1,13 +1,13 @@
-package dev.stevano.kits.command;
+package dev.stevanoac.kits.command;
 
-import dev.stevano.kits.Kits;
-import dev.stevano.kits.kit.Kit;
-import dev.stevano.kits.kit.KitManager;
-import dev.stevano.kits.menu.KitSelectorMenu;
-import dev.stevano.kits.menu.editor.KitEditorMenu;
-import dev.stevano.kits.menu.editor.KitListEditorMenu;
-import dev.stevano.kits.util.CC;
-import dev.stevano.kits.util.Messages;
+import dev.stevanoac.kits.Kits;
+import dev.stevanoac.kits.kit.Kit;
+import dev.stevanoac.kits.kit.KitManager;
+import dev.stevanoac.kits.menu.KitSelectorMenu;
+import dev.stevanoac.kits.menu.editor.KitEditorMenu;
+import dev.stevanoac.kits.menu.editor.KitListEditorMenu;
+import dev.stevanoac.kits.util.CC;
+import dev.stevanoac.kits.util.Messages;
 import dev.stevanoac.commando.annotation.Command;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
