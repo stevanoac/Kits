@@ -1,2 +1,25 @@
-# Project exclude paths
-/target/
+# Build output
+target/
+dependency-reduced-pom.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.vscode/
+
+# Local test server and logs (change names to match yours)
+run/
+server/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
